@@ -1,0 +1,65 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: travelassistant
+
+weather:
+  api:
+    base-url: https://api.weatherapi.com/v1
+    key: ${WEATHER_API_KEY:default_key}
+
+activity:
+  api:
+    base-url: https://api.geoapify.com/v2/places
+    key: ${ACTIVITY_API_KEY:default_key}
+
+resilience4j:
+  retry:
+    instances:
+      weatherRetry:
+        max-attempts: 3
+        wait-duration: 1s
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+
+      activityRetry:
+        max-attempts: 3
+        wait-duration: 1s
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+
+  circuitbreaker:
+    instances:
+      weatherCircuitBreaker:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        sliding-window-type: COUNT_BASED
+
+      activityCircuitBreaker:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        sliding-window-type: COUNT_BASED
+
+  ratelimiter:
+    instances:
+      weatherRateLimiter:
+        limit-for-period: 5
+        limit-refresh-period: 1s
+        timeout-duration: 0
+
+      activityRateLimiter:
+        limit-for-period: 5
+        limit-refresh-period: 1s
+        timeout-duration: 0
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: DEBUG
+    com.rasha.travelassistant: DEBUG
