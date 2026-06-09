@@ -63,3 +63,7 @@ logging:
     root: INFO
     org.springframework.web: DEBUG
     com.rasha.travelassistant: DEBUG
+
+httpbin:
+  api:
+    base-url: https://httpbin.org

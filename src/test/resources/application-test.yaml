@@ -32,3 +32,7 @@ resilience4j:
       activityRetry:
         max-attempts: 3
         wait-duration: 100ms
+
+httpbin:
+  api:
+    base-url: http://localhost:9999

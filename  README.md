@@ -217,6 +217,50 @@ Det garanterar att varje test körs isolerat.
 -   Fallback om API:er inte svarar
 -   Circuit Breaker öppnar efter upprepade fel
 
+## Autentisering
+
+Applikationen demonstrerar två olika autentiseringsmetoder enligt betygskriteriet för VG.
+
+### 1. Query‑parameter (WeatherAPI & Geoapify)  
+Både WeatherAPI och Geoapify kräver att API‑nyckeln skickas som en query‑parameter i URL:en.    
+Därför används följande mönster i applikationen:
+
+- \`?key=...\` för WeatherAPI    
+- \`?apiKey=...\` för Geoapify
+
+Detta uppfyller den första autentiseringsmetoden.
+
+### 2. Bearer‑token (demonstration via httpbin)  
+Eftersom de riktiga API:erna inte använder Bearer‑header, implementeras en separat och fristående  
+demonstration av Bearer‑autentisering via \`https://httpbin.org/bearer\`.
+
+En dedikerad service (\`AuthDemoService\`) använder en WebClient med:
+
+
+Authorization: Bearer DEMO\_TOKEN\_123
+
+
+En endpoint exponeras för manuell testning:
+
+GET /api/auth-demo
+
+Svaret från httpbin visar att Bearer‑headern skickats korrekt:
+
+```json  
+{  
+"authenticated": true,  
+"token": "DEMO_TOKEN_123"  
+}
+```
+### Bearer‑token test (AuthDemoServiceTest)
+
+Ett separat integrationstest (`AuthDemoServiceTest`) verifierar att Bearer‑headern skickas korrekt.
+Testet använder MockWebServer och kontrollerar att:
+
+- Authorization‑header = "Bearer DEMO_TOKEN_123"
+- httpbin returnerar `{ "authenticated": true }`
+
+
 # Körning
 
 Starta applikationen:
@@ -227,10 +271,11 @@ mvn spring-boot:run
 ```
 Testa API‑anrop:
 
-Kod
-
-
 http://localhost:8080/api/recommendations?location=malmö
+
+Testa Bearer‑demonstrationen:
+
+http://localhost:8080/api/auth-demo
 
 Testerna körs med:
 ```bash
