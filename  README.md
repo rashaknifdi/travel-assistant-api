@@ -260,6 +260,24 @@ Testet använder MockWebServer och kontrollerar att:
 - Authorization‑header = "Bearer DEMO_TOKEN_123"
 - httpbin returnerar `{ "authenticated": true }`
 
+### Stabilitet för httpbin (Bearer‑demo)
+https://httpbin.org/bearer är en publik testtjänst och kan periodvis returnera:
+
+* 503 Service Unavailable
+*  timeout
+*  throttling
+
+Detta beror på belastning hos httpbin och är inte ett fel i projektets implementation.
+
+När tjänsten är uppe returnerar den korrekt:
+
+```json
+{
+"authenticated": true,
+"token": "DEMO_TOKEN_123"
+}
+```
+
 
 # Körning
 
